@@ -110,6 +110,33 @@
   .result-list li{margin:8px 0}
   .tag{font-size:10px;display:inline-block;letter-spacing:.5px;padding:4px 8px;background:var(--light);color:var(--teal);border-radius:3px;font-weight:bold}
   .tag.amber{color:var(--amber);background:#f7ecd0}
+  .profile-options{display:grid;gap:10px}
+  .profile-option{border:1px solid #b8cdbf;border-radius:6px;padding:15px 17px;text-align:left;background:#fff;color:var(--ink);display:grid;grid-template-columns:94px 1fr;gap:14px;align-items:center}
+  .profile-option:hover{background:var(--light);border-color:var(--teal)}
+  .profile-option b{font:normal 21px/1.2 Georgia,serif;color:var(--teal)}
+  .profile-option strong{display:block;font-size:13px}
+  .profile-option span{font-size:12px;color:var(--muted)}
+  .controls-panel{margin-top:17px;padding:23px 25px}
+  .controls-panel h3{font:normal 25px/1.2 Georgia,serif;margin:8px 0 12px}
+  .controls-panel>p{font-size:12px;color:var(--muted)}
+  .level-ribbon{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+  .level-ribbon span{padding:5px 9px;border:1px solid #b8cdbf;border-radius:3px;font-size:11px;color:var(--teal);background:var(--light)}
+  .control-detail{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+  .control-detail summary{font-size:13px}
+  .control-detail summary .level{display:inline-block;font:normal 19px Georgia,serif;margin-right:8px;color:var(--teal)}
+  .control-detail h4{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin:14px 0 5px}
+  .control-detail ul{padding-left:17px;margin:6px 0}
+  .control-detail li{margin:6px 0;font-size:12px}
+  .control-detail a{font-size:11px;display:inline-block;margin:4px 12px 0 0}
+  .control-context{border-left:3px solid var(--gold);padding:10px 12px;background:#faf4e5;color:#6b501a!important}
+  .operations-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+  .operation-item{border:1px solid var(--line);border-radius:4px;padding:12px;background:#f6f7f0}
+  .operation-item a{display:block;font-size:12px;font-weight:bold}
+  .operation-item p{font-size:11px;margin:6px 0 0;color:var(--muted)}
+  .source-links{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:16px;font-size:11px}
+  .journey{flex-wrap:wrap;row-gap:10px}
+  @media(max-width:540px){.journey li{min-width:45%;flex:1}.journey li:nth-child(2):after{display:none}.operations-grid{grid-template-columns:1fr}.profile-option{grid-template-columns:80px 1fr;padding:13px}.controls-panel{padding:19px}}
+  @media print{.controls-panel{break-inside:auto;padding:16px}.control-detail{break-inside:avoid}.operations-grid{grid-template-columns:1fr}.profile-options{display:none}}
   footer{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--muted);font-size:10px}
   footer p{margin:0;max-width:700px}
   details{margin-top:20px;font-size:12px;color:var(--muted)}
@@ -155,10 +182,12 @@
       <ol class="journey" aria-label="Decision phases">
         <li id="phase-planning"><b>01</b> Requirements</li>
         <li id="phase-placement"><b>02</b> Deployment</li>
-        <li id="phase-readiness"><b>03</b> Readiness</li>
+        <li id="phase-controls"><b>03</b> Controls</li>
+        <li id="phase-readiness"><b>04</b> Readiness</li>
       </ol>
       <div id="question" class="question panel"></div>
       <div id="model" hidden></div>
+      <section id="controls-panel" class="controls-panel panel" aria-label="Control profile and evidence" hidden></section>
       <section class="notes panel" aria-labelledby="trail-title">
         <h3 id="trail-title">Decision trail</h3>
         <p id="trail-empty" class="empty">Your answers will appear here. Revisit any answer to explore a different path.</p>
@@ -209,22 +238,58 @@
         <g class="node" data-node="summary"><rect x="5" y="791" width="625" height="61" rx="5"/><text x="20" y="817">Prepare workload onboarding<tspan class="small" x="20" dy="19">Only after documented gaps, approvals, support and evidence are resolved</tspan></text></g>
       </svg>
       <div class="map-legend"><span>Current question</span><span>Selected path</span><span>Open prerequisite</span></div>
+      <section class="notes" id="control-map" aria-label="Selected control layers" hidden></section>
     </section>
   </div>
-  <details><summary>About the decision logic &amp; source</summary><p>An independent demo adaptation of the Microsoft Cloud Adoption Framework sovereignty decision tree supplied by the presenter, with the linked planning/readiness article as reference. Reference reviewed 9 December 2026. Not an official Microsoft application.</p><p>The supplied diagram starts with Sovereign Public Cloud as the default. The page's alternative text also mentions standard Azure; this demo follows the supplied image rather than adding a separate standard-Azure branch. If public controls do not fit and neither local infrastructure nor national operation is required, the result stays unresolved instead of pretending that a model has been validated.</p><p>National-operator obligations can coexist with other requirements. They must be assessed independently before any model is committed; the sequential illustration is not a legal rules engine. Connectivity is about an acceptable, supported management dependency, not just whether an internet connection exists.</p><p>Unlike a static flowchart, answering “Yes” to governance or operational work records an outstanding action; it does not mark the work complete. Choosing “No” is only the presenter's assertion that an approved baseline already exists. The planning branch requires an explicit demo acknowledgement to resume. No evidence is verified.</p></details>
-  <footer><p>DEMO ADAPTATION / Source: Microsoft Cloud Adoption Framework. No Microsoft affiliation implied. No Azure access, backend, analytics, cookies or external dependencies.</p><a href="README.md">Presenter instructions</a></footer>
+  <details><summary>About the decision logic &amp; source</summary><p>An independent demo adaptation of the Microsoft Cloud Adoption Framework sovereignty decision tree supplied by the presenter, with the linked planning/readiness article as reference. Reference reviewed 9 December 2026. Not an official Microsoft application.</p><p>The supplied diagram starts with Sovereign Public Cloud as the default. The page's alternative text also mentions standard Azure; this demo follows the supplied image rather than adding a separate standard-Azure branch. If public controls do not fit and neither local infrastructure nor national operation is required, the result stays unresolved instead of pretending that a model has been validated.</p><p>National-operator obligations can coexist with other requirements. They must be assessed independently before any model is committed; the sequential illustration is not a legal rules engine. Connectivity is about an acceptable, supported management dependency, not just whether an internet connection exists.</p><p>Unlike a static flowchart, answering “Yes” to governance or operational work records an outstanding action; it does not mark the work complete. Choosing “No” is only the presenter's assertion that an approved baseline already exists. The planning branch requires an explicit demo acknowledgement to resume. No evidence is verified.</p><p>The added L1-L3 step is a demo extension based on the SLZ control reference, not a branch in the original executive diagram. SLZ Online/Corp recommends L1 + L2; Confidential Online/Corp adds L3. L1-only is a scoped discussion option, not a replacement for normal encryption/security. For private or national models these are requirements to translate, not an assertion that SLZ policy implementations are portable or available.</p></details>
+  <div class="source-links" aria-label="Microsoft Learn references">
+    <a href="https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/implement-controls-principles" target="_blank" rel="noopener noreferrer">SLZ L1 / L2 / L3 and management groups ↗</a>
+    <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/operational-standards?tabs=conceptualintegration" target="_blank" rel="noopener noreferrer">Operational standards and enterprise integration ↗</a>
+  </div>
+  <footer><p>DEMO ADAPTATION / Source: Microsoft Cloud Adoption Framework. No Microsoft affiliation implied. L1-L3 are SLZ control layers, not certification or implementation maturity tiers. No Azure access, backend, analytics, cookies or external dependencies.</p><a href="README.md">Presenter instructions</a></footer>
 </main>
 <noscript><p style="padding:30px;background:#fff0d0">JavaScript is required for the interactive demo. Open the Microsoft Learn reference for the noninteractive decision tree.</p></noscript>
 <script>
 (() => {
   "use strict";
   const SOURCE = "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree";
+  const SLZ_SOURCE = "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/implement-controls-principles";
+  const OPS_SOURCE = "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/operational-standards";
+  const profiles = {
+    l1:{label:"L1",title:"Data residency",layers:["l1"],description:"Focus this discussion on approved data locations and flows. L1-only is not the standard Online/Corp SLZ recommendation and does not disable normal encryption or security."},
+    l2:{label:"L1 + L2",title:"Residency + protection at rest and in transit",layers:["l1","l2"],description:"Discuss approved boundaries together with storage, transport and key controls. SLZ Online/Corp recommends L1 + L2 alongside ALZ defaults and organization-specific controls."},
+    l3:{label:"L1 + L2 + L3",title:"Add protection in use",layers:["l1","l2","l3"],description:"Add supported confidential-computing patterns, attestation and workload-specific trust decisions. SLZ Confidential Online/Corp adds L3 to L1 + L2."},
+    unsure:{label:"Not determined",title:"Requirements need clarification",layers:[],description:"Do not infer a control profile from the deployment name. Identify the actual residency, encryption and processing requirements with accountable owners."}
+  };
+  const layers = {
+    l1:{label:"L1",title:"Data residency",requirement:"Where may business data, logs, backups, keys and recoverable copies be stored and processed?",
+      implementation:["Document approved jurisdictions, regions, service behavior and global-service exceptions.","Use supported Azure Policy location rules with explicit scope, effect, enforcement mode and exemptions; resource-group location is a separate rule.","Review replicas, export, support, identity and operational-data flows. An allowed resource location is not proof of every data flow."],
+      evidence:["Policy definition/assignment versions, approved locations, exemptions, owners and expiry.","Permitted deployment succeeds and prohibited deployment is denied by the intended assignment when enforcement is required.","Flow inventory and an actual restore test confirm approved data and recovery destinations."],
+      links:[["SLZ platform residency and exceptions",SLZ_SOURCE+"#platform"],["Sovereignty policy reference","https://learn.microsoft.com/en-us/azure/governance/policy/samples/mcfs-baseline-confidential"],["Operational data boundaries",OPS_SOURCE+"#4-data-security"]]},
+    l2:{label:"L2",title:"Protection at rest and in transit",requirement:"How are stored data and network traffic protected, and who controls the supported key lifecycle?",
+      implementation:["Verify encryption at rest for the exact service, plus HTTPS/TLS and supported private paths; a private endpoint is not authorization.","Choose customer-managed keys or HSM protection only where justified and supported. L2 is not a universal mandate for external keys.","Design least-privilege key permissions, rotation, availability and recovery; include dependencies and evidence stores."],
+      evidence:["Record actual encryption, key identity/version, TLS and network settings for the intended services.","Verify new authorized requests and telemetry; reject the intended insecure or unauthorized path. An empty log query is not a pass.","Exercise supported key rotation and recovery with synthetic data; document caching, disruption and failure behavior."],
+      links:[["SLZ Online / Corp controls",SLZ_SOURCE+"#online--confidential-online"],["Azure encryption overview","https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-overview"],["Storage TLS configuration","https://learn.microsoft.com/en-us/azure/storage/common/transport-layer-security-configure-minimum-version"]]},
+    l3:{label:"L3",title:"Protection in use",requirement:"Does an approved threat model require protection while sensitive data is processed?",
+      implementation:["Select supported confidential VMs or confidential containers; check service, SKU, hardware, runtime and primary/recovery regions.","Verify attestation authenticity, issuer, freshness and expected measurements. Displaying decoded JWT claims is not independent verification.","If the design uses attested secret release, constrain release to approved evidence. External-key Managed HSM does not support Secure Key Release; do not assume every advanced key/TEE combination works."],
+      evidence:["Retain the supported configuration, approved image/policy, trust model and verifier/release configuration.","Test approved evidence and reject stale/invalid evidence or disallowed measurements before protected material is released.","Include app/guest weaknesses, platform dependencies and recovery tests. A TEE is not a jurisdictional or whole-application guarantee."],
+      links:[["SLZ confidential management groups",SLZ_SOURCE+"#corp--confidential-corp"],["Azure confidential computing","https://learn.microsoft.com/en-us/azure/confidential-computing/overview"],["Microsoft Azure Attestation","https://learn.microsoft.com/en-us/azure/attestation/overview"],["External-key restrictions","https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/external-key-management-overview"]]}
+  };
+  const operationalAreas = [
+    {title:"Monitor drift",anchor:"1-sovereignty-monitoring",evidence:"Approved service catalog, control owners, change/exception records and risk-based remediation."},
+    {title:"Retain evidence",anchor:"2-evidence-management",evidence:"Approved sources, retention, integrity, retrieval and regular evidence reviews; missing evidence is a risk."},
+    {title:"Govern access",anchor:"3-access",evidence:"Customer privilege, provider/support access, approvals and audit scope; no universal Lockbox/oversight coverage assumed."},
+    {title:"Protect operational data",anchor:"4-data-security",evidence:"Approved destinations for logs, telemetry, audit, keys and forensic material, including documented exceptions."},
+    {title:"Test recovery",anchor:"5-disaster-recovery",evidence:"Approved recovery targets, usable keys/identity, measured recovery and preapproved emergency processes."},
+    {title:"Gate onboarding",anchor:"6-workload-onboarding",evidence:"Approved classification, validated controls, baseline evidence and accountable treatment of remaining gaps."}
+  ];
   const questions = {
     plan: {phase:"planning",label:"Requirements",title:"Do you need to define your sovereignty requirements and controls?",help:"Start with laws, procurement, contracts and risk policies. An approved requirement catalog should identify the driver, owner, risk, control and evidence.",yes:"Define requirements first",no:"Requirements are defined",next:{yes:"planning",no:"public"}},
-    public: {phase:"placement",label:"Public-cloud fit",title:"Can public Azure sovereignty controls meet this workload's requirements?",help:"Consider residency, confidentiality at rest, in transit and in use, key control, operator access and auditing. A mandatory national-operator requirement must also be assessed independently.",yes:"Public controls can meet them",no:"A documented gap remains",next:{yes:"architecture",no:"local"}},
+    public: {phase:"placement",label:"Public-cloud fit",title:"Can public Azure sovereignty controls meet this workload's requirements?",help:"Consider residency, confidentiality at rest, in transit and in use, key control, operator access and auditing. A mandatory national-operator requirement must also be assessed independently.",yes:"Public controls can meet them",no:"A documented gap remains",next:{yes:"controls",no:"local"}},
     local: {phase:"placement",label:"Infrastructure control",title:"Is customer-operated infrastructure or local operation mandatory?",help:"Distinguish a documented obligation from a preference. Keeping data local is not the same as independently operating infrastructure.",yes:"Local infrastructure is required",no:"Local operation is not mandated",next:{yes:"connectivity",no:"national"}},
-    connectivity: {phase:"placement",label:"Connectivity",title:"Can the workload accept continuous Azure connectivity?",help:"Evaluate the supported management dependency, identity, updates, keys, monitoring and recovery. A connected deployment cannot become a supported disconnected stack by simply unplugging.",yes:"Connected management is acceptable",no:"Independent local operation is needed",next:{yes:"architecture",no:"architecture"}},
-    national: {phase:"placement",label:"National operation",title:"Must a local provider operate the infrastructure under national jurisdiction, independently of Microsoft?",help:"Use the actual legal or procurement requirement. National operator eligibility, service catalog, contract and qualification must be checked with the operator.",yes:"Independent national operation is required",no:"Neither alternative explains the gap",next:{yes:"architecture",no:"architecture"}},
+    connectivity: {phase:"placement",label:"Connectivity",title:"Can the workload accept continuous Azure connectivity?",help:"Evaluate the supported management dependency, identity, updates, keys, monitoring and recovery. A connected deployment cannot become a supported disconnected stack by simply unplugging.",yes:"Connected management is acceptable",no:"Independent local operation is needed",next:{yes:"controls",no:"controls"}},
+    national: {phase:"placement",label:"National operation",title:"Must a local provider operate the infrastructure under national jurisdiction, independently of Microsoft?",help:"Use the actual legal or procurement requirement. National operator eligibility, service catalog, contract and qualification must be checked with the operator.",yes:"Independent national operation is required",no:"Neither alternative explains the gap",next:{yes:"controls",no:"controls"}},
+    controls: {phase:"controls",label:"SLZ control layers",title:"Which control profile do the approved requirements call for?",help:"Go one level deeper: L1 covers residency, L2 protection at rest and in transit, and L3 protection in use. These are control layers, not Baseline/Elevated/Advanced tiers, clearance levels or certification. Selecting a profile records an assumption, not implemented controls.",next:{l1:"architecture",l2:"architecture",l3:"architecture",unsure:"architecture"}},
     architecture: {phase:"readiness",label:"Architecture & governance",title:"Do you need sovereignty architecture patterns and governance baselines?",help:"Before onboarding, define the architecture, landing-zone/control baseline, responsibility model, exceptions and evidence. Answering Yes records work to do, not an approval.",yes:"Add architecture and governance work",no:"An approved baseline already exists",next:{yes:"operations",no:"operations"}},
     operations: {phase:"readiness",label:"Operational standards",title:"Do you need approved operational standards to maintain sovereignty over time?",help:"Cover drift, privileged access, telemetry, support, keys, updates, incidents, recovery and exit. Existing standards still require real validation and accountable owners.",yes:"Add operational readiness work",no:"Approved standards already exist",next:{yes:"summary",no:"summary"}}
   };
@@ -261,11 +326,25 @@
     if(values.national)return values.national==="yes"?"national":"unresolved";
     return null;
   }
+  function selectedProfile() {return answers.find(a=>a.id==="controls")?.value||null;}
+  function answerLabel(a) {
+    if(a.id==="planning")return "Acknowledged for demo";
+    if(a.id==="controls")return profiles[a.value].label;
+    return a.value==="yes"?"Yes":"No";
+  }
+  function reference(label,href) {const a=el("a",label+" ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
+  function profileContext(key,profile) {
+    if(key!=="public")return "SLZ scope warning: L1-L3 describe Sovereign Public Cloud landing-zone control patterns. Here they are requirements to translate into supported local/operator controls, not proof this model implements Azure SLZ policies or has equivalent capabilities.";
+    if(profile==="l1")return "L1-only is a scoped discussion profile, not the default Online/Corp SLZ baseline. Default encryption and ALZ security still apply. Confirm whether L2 is also required before selecting the management-group design.";
+    if(profile==="l2")return "SLZ reference placement: Online or Corp applies ALZ defaults + L1 + L2 + organization-specific controls. Choose between them using actual network requirements; this demo has not inferred that choice.";
+    if(profile==="l3")return "SLZ reference placement: Confidential Online or Confidential Corp adds L3. Protect shared platform services as required, use confidential computing where supported, and document global-service exceptions.";
+    return "Control profile remains unresolved. Do not select a management-group placement or claim a validated baseline until the requirements are clarified.";
+  }
   function announce(message) {$("status").textContent=message;}
   function clearPreset() {scenario=null;document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed","false"));}
   function record(id,value) {
     if(current()!==id)throw new Error("Cannot answer a question outside the active path.");
-    if(id!=="planning"&&value!=="yes"&&value!=="no")throw new Error("Unsupported answer.");
+    if(id==="controls"?!Object.hasOwn(profiles,value):id==="planning"?value!=="acknowledged":value!=="yes"&&value!=="no")throw new Error("Unsupported answer.");
     answers.push({id,value});clearPreset();render(true);
   }
   function backTo(index) {
@@ -281,7 +360,17 @@
     head.append(el("span",id==="summary"?"Decision brief":id==="planning"?"Planning first":q.label,"eyebrow"),el("span",scenario?"Illustrative preset":`${answers.length} answer${answers.length===1?"":"s"} recorded`,"step"));
     $("question").append(head);
     const title=el("h2");title.id="question-title";title.tabIndex=-1;
-    if(q) {
+    if(id==="controls") {
+      title.textContent=q.title;$("question").append(title,el("p",q.help,"help"));
+      if(key!=="public")$("question").append(el("p",profileContext(key,null),"help control-context"));
+      const options=el("div",undefined,"profile-options");
+      for(const [value,profile] of Object.entries(profiles)) {
+        const choice=button("","profile-option",()=>record("controls",value));choice.dataset.profile=value;
+        const text=el("div");text.append(el("strong",profile.title),el("span",profile.description));
+        choice.append(el("b",profile.label),text);options.append(choice);
+      }
+      $("question").append(options,reference("Read the SLZ control-layer reference",SLZ_SOURCE));
+    } else if(q) {
       title.textContent=q.title;$("question").append(title,el("p",q.help,"help"));
       const choices=el("div",undefined,"answers");
       for(const value of ["yes","no"]) {
@@ -298,12 +387,13 @@
       $("question").append(button("Assume requirements defined & continue","primary",()=>record("planning","acknowledged")));
     } else {
       const pending=answers.filter(a=>["architecture","operations"].includes(a.id)&&a.value==="yes");
-      const blocked=key==="unresolved";
-      $("question").append(el("span",blocked?"Model unresolved":pending.length?`${pending.length} readiness action${pending.length===1?"":"s"} open`:"Ready for evidence review",`tag${blocked||pending.length?" amber":""}`));
-      title.textContent=blocked?"Resolve the fit. Then prepare onboarding.":pending.length?"A direction selected. Readiness work remains.":"A direction selected. Validate before onboarding.";
+      const blocked=key==="unresolved",profileOpen=selectedProfile()==="unsure";
+      $("question").append(el("span",blocked?"Model unresolved":profileOpen?"Control profile unresolved":pending.length?`${pending.length} readiness action${pending.length===1?"":"s"} open`:"Ready for evidence review",`tag${blocked||profileOpen||pending.length?" amber":""}`));
+      title.textContent=blocked?"Resolve the fit. Then prepare onboarding.":profileOpen?"Clarify the control requirements before onboarding.":pending.length?"A direction selected. Readiness work remains.":"A direction selected. Validate before onboarding.";
       $("question").append(title,el("p","This is an illustrative decision brief, not a verified recommendation or deployment approval. Review the assumptions and assign owners to the next actions.","help"));
       const list=el("ul",undefined,"result-list");
       for(const a of pending)list.append(el("li",a.id==="architecture"?"Define and approve architecture patterns, governance baseline and responsibility model.":"Define and approve operational standards, monitoring, recovery and evidence ownership."));
+      if(profileOpen)list.append(el("li","OPEN: define and approve the required residency and confidentiality control profile."));
       if(!pending.length)list.append(el("li","Validate the asserted existing architecture and operational baselines against the actual workload."));
       list.append(el("li","Confirm legal/procurement applicability, exact product support and residual-risk acceptance."));
       $("question").append(list);
@@ -326,13 +416,14 @@
       const li=el("li");li.append(el("span",String(i+1).padStart(2,"0"),"number"));
       const label=a.id==="planning"?"Planning assumption":questions[a.id].label;
       const edit=button(label,"",()=>backTo(i));edit.setAttribute("aria-label",`Revisit ${label}`);
-      li.append(edit,el("span",a.id==="planning"?"Acknowledged":a.value==="yes"?"Yes":"No","value"));$("trail").append(li);
+      li.append(edit,el("span",answerLabel(a),"value"));$("trail").append(li);
     });
     const phase=q?q.phase:id==="planning"?"planning":"readiness";
-    const phases=["planning","placement","readiness"];
+    const phases=["planning","placement","controls","readiness"];
     phases.forEach((p,i)=>{const node=$(`phase-${p}`);node.className=p===phase?"current":i<phases.indexOf(phase)?"complete":"";if(p===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");});
     document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scenario===scenario)));
     renderMap(id,key);
+    renderControls(key);
     if(focus)title.focus({preventScroll:true});
   }
   function renderMap(id,key) {
@@ -351,19 +442,56 @@
     }
     if(key&&key!=="unresolved")mark(`${key}-model`,"chosen");
     mark(id,id==="planning"?"blocked":"active");
-    if(id==="summary"&&(key==="unresolved"||answers.some(a=>["architecture","operations"].includes(a.id)&&a.value==="yes"))) {
+    if(id==="summary"&&(key==="unresolved"||selectedProfile()==="unsure"||answers.some(a=>["architecture","operations"].includes(a.id)&&a.value==="yes"))) {
       const n=document.querySelector('[data-node="summary"]');n.classList.remove("active");n.classList.add("blocked");
     }
     $("tree-description").textContent=`Current stage: ${questions[id]?.label||id}. ${key?models[key].title+". ":""}${answers.length} answers recorded. Use the adjacent decision trail for the text equivalent.`;
+  }
+  function renderControls(key) {
+    const value=selectedProfile(),panel=$("controls-panel"),map=$("control-map");
+    panel.hidden=!value;panel.replaceChildren();map.hidden=current()!=="controls"&&!value;map.replaceChildren();
+    if(!map.hidden) {
+      map.append(el("div","Deeper layer / after deployment choice","eyebrow"),el("h3",value?profiles[value].label+" control profile":"Choose L1 / L2 / L3"));
+      map.append(el("p","L1 Residency → L2 At rest & in transit → L3 In use","empty"));
+      map.append(el("p",value==="unsure"?"Control requirements remain open.":value?"Selected layers are requirements to validate, not completed controls.":"Choose a profile in the guided step. No level is inferred from the deployment name.","empty"));
+    }
+    if(!value)return;
+    const profile=profiles[value];
+    panel.append(el("div","One level deeper / engineering & evidence","eyebrow"),el("h3",profile.label+" · "+profile.title),el("p",profile.description));
+    panel.append(el("p",profileContext(key,value),"control-context"));
+    const ribbon=el("div",undefined,"level-ribbon");
+    profile.layers.forEach(id=>ribbon.append(el("span",layers[id].label+" · "+layers[id].title)));
+    panel.append(ribbon);
+    for(const id of profile.layers) {
+      const layer=layers[id],detail=el("details",undefined,"control-detail");detail.dataset.layer=id;
+      const heading=el("summary");heading.append(el("span",layer.label,"level"),document.createTextNode(layer.title));detail.append(heading,el("p",layer.requirement));
+      for(const [label,items] of [["Implementation to review",layer.implementation],["Evidence to validate — not collected",layer.evidence]]) {
+        detail.append(el("h4",label));const list=el("ul");items.forEach(text=>list.append(el("li",text)));detail.append(list);
+      }
+      layer.links.forEach(([label,href])=>detail.append(reference(label,href)));panel.append(detail);
+    }
+    const ops=el("details",undefined,"control-detail");ops.dataset.operations="standards";ops.append(el("summary","Operational evidence across all selected layers"));
+    const operating=key==="public"?"Use supported public-cloud signals and approved evidence destinations.":key==="connected"?"Review which Arc/cloud signals leave the local site and where they are retained.":key==="disconnected"?"Use supported local monitoring, audit collection and tamper-evident evidence processes.":key==="national"?"Agree operator evidence scope, access records, escalation, recovery and reporting before go-live.":"Resolve the model, then select supported evidence and operational processes.";
+    ops.append(el("p",operating));const grid=el("div",undefined,"operations-grid");
+    operationalAreas.forEach(area=>{const box=el("div",undefined,"operation-item");box.append(reference(area.title,OPS_SOURCE+"#"+area.anchor),el("p",area.evidence));grid.append(box);});
+    ops.append(grid);panel.append(ops);
+    panel.append(el("p","SLZ levels are not implementation maturity tiers, official customer classifications or EC SEAL scores. No selection is evidence of compliance."));
   }
   function brief() {
     const key=modelKey();
     const workload=$("workload").value.trim()||"Unnamed workload";
     const lines=["SOVEREIGNTY DECISION BRIEF",`Created: ${new Date().toISOString()}`,`Workload: ${workload}`,"","DEMO ADAPTATION — NOT VERIFIED APPROVAL",`Model direction: ${models[key].title}`,models[key].description,"","DECISION TRAIL"];
-    answers.forEach(a=>lines.push(`${a.id==="planning"?"Planning assumption":questions[a.id].title}: ${a.id==="planning"?"Acknowledged for demo":a.value.toUpperCase()}`));
+    answers.forEach(a=>lines.push(`${a.id==="planning"?"Planning assumption":questions[a.id].title}: ${answerLabel(a)}`));
+    const value=selectedProfile(),profile=profiles[value];
+    lines.push("","CONTROL PROFILE — REQUIREMENTS ONLY",profile.label+": "+profile.title,profile.description,profileContext(key,value));
+    if(value==="unsure")lines.push("- OPEN: control requirements need clarification and approval.");
+    for(const id of profile.layers) {
+      const layer=layers[id];lines.push("",layer.label+" / "+layer.title,layer.requirement,"Implementation to review:",...layer.implementation.map(c=>"- "+c),"Evidence to validate (not collected):",...layer.evidence.map(c=>"- "+c),...layer.links.map(([label,href])=>label+": "+href));
+    }
+    lines.push("","OPERATIONAL EVIDENCE TO DEFINE",...operationalAreas.map(a=>`- ${a.title}: ${a.evidence} (${OPS_SOURCE}#${a.anchor})`));
     lines.push("","NEXT ACTIONS",...models[key].checks.map(c=>`- ${c}`));
     answers.filter(a=>["architecture","operations"].includes(a.id)&&a.value==="yes").forEach(a=>lines.push(`- OPEN: ${a.id==="architecture"?"Architecture and governance baseline":"Operational standards"} needs work and approval.`));
-    lines.push("- Verify all asserted existing baselines, legal obligations, service support and residual risk.","","Answers are assumptions, not collected evidence. No compliance, eligibility or production readiness has been established.","Data entered on this page is held only in this tab; this exported file contains the workload label and answers.",`Reference: ${SOURCE}`);
+    lines.push("- Verify all asserted existing baselines, legal obligations, service support and residual risk.","","Answers are assumptions, not collected evidence. No compliance, eligibility or production readiness has been established.","SLZ levels are not Baseline/Elevated/Advanced maturity tiers or EC SEAL scores.","Data entered on this page is held only in this tab; this exported file contains the workload label and answers.",`Reference: ${SOURCE}`,`Control layers: ${SLZ_SOURCE}`,`Operational standards: ${OPS_SOURCE}?tabs=conceptualintegration`);
     return lines.join("\r\n");
   }
   function download() {
@@ -372,8 +500,17 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);announce("Decision brief download requested. It contains your workload label and answers.");
   }
   $("reset").addEventListener("click",()=>{answers=[];scenario=null;$("workload").value="";render(true);announce("New decision started. Previous answers and workload label cleared.");});
+  let printDetails = [];
+  window.addEventListener("beforeprint",()=>{
+    printDetails=Array.from(document.querySelectorAll("#controls-panel details")).map(node=>({node,open:node.open}));
+    printDetails.forEach(({node})=>{node.open=true;});
+  });
+  window.addEventListener("afterprint",()=>{
+    printDetails.forEach(({node,open})=>{if(node.isConnected)node.open=open;});
+    printDetails=[];
+  });
   document.querySelectorAll("[data-scenario]").forEach(b=>b.addEventListener("click",()=>{
-    const preset=presets[b.dataset.scenario];answers=preset.answers.map(([id,value])=>({id,value}));scenario=b.dataset.scenario;$("workload").value=preset.name;render(true);announce("Illustrative answers loaded. Complete the readiness questions or revisit a decision.");
+    const preset=presets[b.dataset.scenario];answers=preset.answers.map(([id,value])=>({id,value}));scenario=b.dataset.scenario;$("workload").value=preset.name;render(true);announce("Illustrative answers loaded. Choose a control profile, then complete readiness questions or revisit a decision.");
   }));
   render();
 })();
