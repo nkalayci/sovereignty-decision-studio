@@ -4,37 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="An offline, interactive adaptation of Microsoft's sovereignty decision tree for facilitated demonstrations.">
+<meta name="description" content="A requirements-first sovereignty decision companion. Explore deployment choices, SLZ control layers and evidence questions in an offline-capable workshop demo.">
 <title>Sovereignty Decision Studio</title>
 <style>
-  :root{--ink:#163c3b;--muted:#586965;--paper:#f6f5ee;--white:#fffef9;--line:#d7dfd7;--teal:#007b70;--light:#e5f1e9;--gold:#e5b752;--amber:#79520b;--shadow:0 12px 40px #183d3410}
+  :root{--ink:#163c3b;--muted:#53655e;--paper:#f4f3ec;--white:#fffef9;--line:#d0d9ce;--teal:#006e62;--light:#e5efe5;--gold:#e5b752;--amber:#79520b;--shadow:0 8px 26px #183d3408}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Trebuchet MS",sans-serif}
+  [hidden]{display:none!important}
+  .skip-link{position:absolute;top:8px;left:8px;z-index:2;padding:10px 16px;background:var(--white);transform:translateY(-150%)}
+  .skip-link:focus{transform:translateY(0)}
+  section[id]{scroll-margin-top:24px}
   button,input{font:inherit}
   button,a,input{touch-action:manipulation}
   button{cursor:pointer}
   button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d59c25;outline-offset:4px}
   button:disabled{cursor:default;opacity:.5}
   a{color:var(--teal);text-underline-offset:3px}
-  header{height:80px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;gap:20px}
+  header{min-height:84px;border-top:4px solid var(--gold);background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:15px 4vw;gap:20px}
   .brand{display:flex;align-items:center;gap:13px;font-size:12px;letter-spacing:2px;font-weight:bold}
   .brand svg{width:32px;height:36px}
-  .header-right{display:flex;gap:20px;align-items:center;font-size:12px}
-  .offline{display:flex;align-items:center;gap:7px;color:var(--muted)}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
-  .shell{max-width:1600px;margin:auto;padding:35px 4vw 24px}
-  .intro{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:26px}
+  .header-right{display:flex;gap:24px;align-items:center;font-size:12px;flex-wrap:wrap}
+  .header-right a{color:#e1eee4;text-decoration:none}
+  .header-right a:hover{text-decoration:underline}
+  .offline{display:flex;align-items:center;gap:7px;color:#c1d9cb}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  .shell{max-width:1600px;margin:auto;padding:48px 4vw 24px}
+  .intro{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:32px}
+  .intro-copy{max-width:790px}
   .eyebrow{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:var(--teal)}
-  h1{font:normal clamp(31px,3.2vw,49px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin:9px 0 11px}
-  .intro p{max-width:580px;color:var(--muted);margin:0;font-size:14px}
-  .workload{min-width:235px;max-width:320px;width:29%}
+  h1{font:normal clamp(38px,4.2vw,64px)/1.04 Georgia,serif;letter-spacing:-2px;margin:16px 0 18px}
+  h1 em{font-weight:normal;color:var(--teal)}
+  .intro p{max-width:610px;color:var(--muted);margin:0;font-size:15px}
+  .intro .intro-meta{font:11px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;margin-top:20px}
+  .workload{min-width:240px;max-width:320px;width:29%;border-top:3px solid var(--ink);padding:16px 0 0}
+  .workload p{font-size:12px;margin:9px 0 0}
   .workload label{font-size:11px;font-weight:bold;display:block;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
-  input{width:100%;border:1px solid #b7c8bd;background:var(--white);border-radius:4px;padding:11px 12px;color:var(--ink)}
-  .scenarios{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:23px}
+  input{width:100%;border:1px solid #a6bbaa;background:var(--white);border-radius:3px;padding:12px;color:var(--ink)}
+  .scenarios{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
   .scenarios>span{font-size:11px;color:var(--muted);margin-right:5px;text-transform:uppercase;letter-spacing:1px}
-  .pill{border:1px solid #bdcec3;background:transparent;border-radius:30px;padding:7px 13px;font-size:12px;color:var(--ink)}
+  .pill{border:1px solid #b5c5b9;background:var(--white);border-radius:4px;padding:8px 13px;font-size:12px;color:var(--ink)}
+  .scenarios #reset{margin-left:auto;padding:8px 0}
   .pill:hover,.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
-  .workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;align-items:start}
+  .workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start}
   .left{min-width:0}
   .journey{display:flex;padding:0;list-style:none;gap:0;margin:0 0 16px}
   .journey li{flex:1;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
@@ -42,9 +53,8 @@
   .journey b{border:1px solid #b6c8bc;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:10px}
   .journey .current{color:var(--teal);font-weight:bold}
   .journey .current b,.journey .complete b{background:var(--teal);color:white;border-color:var(--teal)}
-  .panel{border:1px solid var(--line);background:var(--white);border-radius:8px;box-shadow:var(--shadow)}
-  .question{padding:27px 30px 24px;min-height:386px;position:relative;overflow:hidden}
-  .question:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--teal)}
+  .panel{border:1px solid var(--line);background:var(--white);border-radius:5px;box-shadow:var(--shadow)}
+  .question{padding:28px 30px 24px;min-height:386px;position:relative;overflow:hidden;border-top:3px solid var(--teal)}
   .question-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
   .step{color:var(--muted);font-size:11px;letter-spacing:.5px}
   h2{font:normal clamp(24px,2.1vw,32px)/1.19 Georgia,serif;margin:20px 0 13px;letter-spacing:-.6px}
@@ -54,14 +64,15 @@
   .answer:hover{background:var(--light);border-color:var(--teal);transform:translateY(-2px)}
   .answer strong{font-size:18px;display:block;margin-bottom:4px}
   .answer span{display:block;color:var(--muted);font-size:12px}
-  .question-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;font-size:11px;color:var(--muted)}
+  .question-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
   .text-button{border:0;background:none;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:12px}
-  .selected-model{background:var(--ink);color:white;padding:23px 27px;border-radius:8px;margin-top:17px}
+  .selected-model{background:var(--ink);color:white;padding:23px 27px;border-radius:5px;margin-top:17px}
   .selected-model .eyebrow{color:#afd6c3}
   .selected-model h3{font:normal 23px/1.2 Georgia,serif;margin:8px 0 9px}
   .selected-model p{font-size:12px;color:#d1e4d8;margin:0}
+  .selected-model details{color:#d1e4d8}
   .selected-model.warning{background:#f5ebd3;color:#573c09;border:1px solid #dfc481}
-  .selected-model.warning .eyebrow,.selected-model.warning p{color:#79520b}
+  .selected-model.warning .eyebrow,.selected-model.warning p,.selected-model.warning details{color:#79520b}
   .notes{margin-top:17px;padding:18px 22px}
   .notes h3{font-size:12px;margin:0 0 10px;text-transform:uppercase;letter-spacing:1px}
   .trace{list-style:none;padding:0;margin:0}
@@ -72,7 +83,8 @@
   .trace button:hover{text-decoration:underline}
   .trace .value{color:var(--teal);font-weight:bold;white-space:nowrap}
   .empty{color:var(--muted);font-size:12px;margin:0}
-  .map{padding:19px 20px 14px;min-width:0}
+  .map{padding:22px 20px 16px;min-width:0;background-color:#f8faf3;background-image:radial-gradient(#bac9b255 .7px,transparent .7px);background-size:12px 12px}
+  @media(min-width:901px){.map{position:sticky;top:24px}}
   .map-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
   .map-top h2{font-family:"Trebuchet MS",sans-serif;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.6px;margin:0}
   .map-top span{font-size:10px;color:var(--muted)}
@@ -133,7 +145,22 @@
   .operation-item{border:1px solid var(--line);border-radius:4px;padding:12px;background:#f6f7f0}
   .operation-item a{display:block;font-size:12px;font-weight:bold}
   .operation-item p{font-size:11px;margin:6px 0 0;color:var(--muted)}
-  .source-links{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:16px;font-size:11px}
+  .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+  .section-heading h2{margin:7px 0 0;font-size:32px}
+  .section-heading>p{font-size:12px;color:var(--muted);max-width:320px;margin:0}
+  .sources{border-top:1px solid var(--line);padding-top:30px;margin-top:36px}
+  .reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .reference-card{padding:22px;border:1px solid var(--line);background:var(--white);border-radius:4px}
+  .reference-card .index{font:11px Consolas,monospace;color:var(--muted)}
+  .reference-card h3{font:normal 23px/1.2 Georgia,serif;margin:12px 0 10px}
+  .reference-card p{font-size:13px;color:var(--muted);margin:0 0 15px}
+  .reference-card a{font-size:12px;font-weight:bold}
+  .planning-notes{padding:18px 22px;background:#eaf0e6;border:1px solid var(--line);border-radius:4px}
+  .planning-notes summary{font-size:13px}
+  .planning-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;padding-left:22px;margin:16px 0 4px}
+  .planning-grid li{padding-left:4px;font-size:12px}
+  .planning-grid strong{display:block;color:var(--ink)}
+  .print-workload{display:none;overflow-wrap:anywhere}
   .journey{flex-wrap:wrap;row-gap:10px}
   @media(max-width:540px){.journey li{min-width:45%;flex:1}.journey li:nth-child(2):after{display:none}.operations-grid{grid-template-columns:1fr}.profile-option{grid-template-columns:80px 1fr;padding:13px}.controls-panel{padding:19px}}
   @media print{.controls-panel{break-inside:auto;padding:16px}.control-detail{break-inside:avoid}.operations-grid{grid-template-columns:1fr}.profile-options{display:none}}
@@ -146,27 +173,38 @@
   .reveal{animation:appear .24s ease-out}
   @keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
   @media(min-width:1450px){.question{min-height:395px}.shell{padding-top:38px}.map svg{max-height:790px}}
-  @media(max-width:900px){.workspace{grid-template-columns:1fr}.intro{align-items:start}.map svg{max-height:730px}.map{margin-top:0}.header-right .offline{display:none}.workload{width:35%}}
-  @media(max-width:540px){header{height:68px;padding:0 20px}.brand{font-size:10px;letter-spacing:1px}.header-right a{font-size:10px}.shell{padding:24px 18px}.intro{display:block}.workload{width:100%;max-width:none;margin-top:20px}.answers{grid-template-columns:1fr}.question{padding:22px;min-height:0}.journey li{font-size:10px}.journey li:not(:last-child):after{margin:0 7px}.question-head{gap:7px}.scenarios .pill{font-size:11px;padding:6px 10px}.question-foot{align-items:start}.map{padding:16px 10px}footer{display:block}footer>a{display:inline-block;margin-top:8px}h1{letter-spacing:-1px}}
+  @media(max-width:900px){.workspace{grid-template-columns:1fr}.intro{align-items:start}.map svg{max-height:730px}.map{margin-top:0}.header-right .offline{display:none}.workload{width:35%}.reference-card{padding:18px}.reference-card h3{font-size:21px}}
+  @media(max-width:640px){.reference-grid{grid-template-columns:1fr}.section-heading{display:block}.section-heading>p{margin-top:12px}.planning-grid{grid-template-columns:1fr}}
+  @media(max-width:540px){header{padding:15px 20px;align-items:start}.brand{font-size:10px;letter-spacing:1px}.header-right{gap:10px;justify-content:end;max-width:145px}.header-right a{font-size:11px}.header-right .learn-link{display:none}.shell{padding:30px 18px 20px}.intro{display:block}.workload{width:100%;max-width:none;margin-top:24px}.answers{grid-template-columns:1fr}.question{padding:22px;min-height:0}.journey li{font-size:10px}.journey li:not(:last-child):after{margin:0 7px}.question-head{gap:7px}.scenarios .pill{font-size:11px;padding:8px 10px}.scenarios #reset{margin-left:0}.question-foot{align-items:start}.map{padding:16px 10px}footer{display:block}footer>a{display:inline-block;margin-top:8px}h1{letter-spacing:-1.3px}.sources{margin-top:28px}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   @media print{body{background:white;font-size:11px}header,.scenarios,.answers,.actions,.question-foot,.workload,.map-top span,#status,footer>a{display:none!important}.shell{padding:0}.intro{margin-bottom:15px}.workspace{grid-template-columns:1fr 1fr;gap:16px}.panel{box-shadow:none}.question{min-height:0;padding:16px}.map svg{max-height:600px}.trace button{text-decoration:none}.notes,.selected-model{break-inside:avoid}.advisory{font-size:9px}.map{break-inside:avoid}h1{font-size:27px}.question h2{font-size:23px}.selected-model{background:#eef4ee!important;color:#163c3b!important;print-color-adjust:exact}.selected-model p,.selected-model .eyebrow{color:#163c3b!important}.journey{display:none}}
+  @media print{.skip-link,.intro-meta,.sources,#about{display:none!important}.map{position:static;background:white}.intro{display:block}.intro .print-workload{display:block;margin-top:10px;font-size:12px}h1 em,.selected-model details{color:var(--ink)}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#decision">Skip to guided decision</a>
 <header>
   <div class="brand">
-    <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 29 7v10c0 8-7 14-13 17C10 31 3 25 3 17V7Z" fill="none" stroke="#007b70" stroke-width="2"/><path d="m10 17 4 4 9-10" fill="none" stroke="#007b70" stroke-width="2"/></svg>
+    <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 29 7v10c0 8-7 14-13 17C10 31 3 25 3 17V7Z" fill="none" stroke="#e5b752" stroke-width="2"/><path d="m10 17 4 4 9-10" fill="none" stroke="#e5b752" stroke-width="2"/></svg>
     <span>SOVEREIGNTY<br>DECISION STUDIO</span>
   </div>
-  <div class="header-right">
-    <span class="offline"><i class="dot"></i> Local &amp; private by design</span>
-    <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree" target="_blank" rel="noopener noreferrer">Microsoft Learn reference ↗</a>
-  </div>
+  <nav class="header-right" aria-label="Main navigation">
+    <span class="offline"><i class="dot" aria-hidden="true"></i> Offline-capable / no sign-in</span>
+    <a href="#decision">Decision studio</a>
+    <a href="#sources">Sources</a>
+    <a class="learn-link" href="https://learn.microsoft.com/en-gb/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree" target="_blank" rel="noopener noreferrer">Microsoft Learn ↗</a>
+  </nav>
 </header>
 <main class="shell">
   <section class="intro" aria-labelledby="page-title">
-    <div><div class="eyebrow">From requirement to deployment decision</div><h1 id="page-title">Find your sovereignty path.</h1><p>A live conversation, not a compliance score. Explore the decision tree, inspect each choice, and leave with a reasoned next step.</p></div>
-    <div class="workload"><label for="workload">Workload / scenario <span style="font-weight:normal">(optional)</span></label><input id="workload" maxlength="160" placeholder="e.g. Citizen services platform" autocomplete="off"></div>
+    <div class="intro-copy">
+      <div class="eyebrow">A decision companion / requirements first</div>
+      <h1 id="page-title">Sovereignty starts with<br><em>the right questions.</em></h1>
+      <p>Turn sovereignty requirements into a reasoned deployment direction. Explore the controls, surface the open questions, and leave with a brief for the next conversation.</p>
+      <p class="intro-meta">Guided decisions &nbsp;/&nbsp; Control layers &nbsp;/&nbsp; Evidence to validate</p>
+      <p class="print-workload" id="print-workload"></p>
+    </div>
+    <div class="workload"><label for="workload">Your working brief <span style="font-weight:normal">(optional)</span></label><input id="workload" maxlength="160" placeholder="e.g. Citizen services platform" autocomplete="off" aria-describedby="workload-help"><p id="workload-help">Name the workload, not the customer. Answers stay in this tab until you export or print.</p></div>
   </section>
   <nav class="scenarios" aria-label="Illustrative demo scenarios">
     <span>Try a scenario</span>
@@ -177,7 +215,7 @@
     <button class="pill" data-scenario="unresolved" aria-pressed="false">Unresolved fit</button>
     <button class="text-button" id="reset">Start over</button>
   </nav>
-  <div class="workspace">
+  <div class="workspace" id="decision">
     <section class="left" aria-label="Guided decision">
       <ol class="journey" aria-label="Decision phases">
         <li id="phase-planning"><b>01</b> Requirements</li>
@@ -241,18 +279,39 @@
       <section class="notes" id="control-map" aria-label="Selected control layers" hidden></section>
     </section>
   </div>
-  <details><summary>About the decision logic &amp; source</summary><p>An independent demo adaptation of the Microsoft Cloud Adoption Framework sovereignty decision tree supplied by the presenter, with the linked planning/readiness article as reference. Reference reviewed 9 December 2026. Not an official Microsoft application.</p><p>The supplied diagram starts with Sovereign Public Cloud as the default. The page's alternative text also mentions standard Azure; this demo follows the supplied image rather than adding a separate standard-Azure branch. If public controls do not fit and neither local infrastructure nor national operation is required, the result stays unresolved instead of pretending that a model has been validated.</p><p>National-operator obligations can coexist with other requirements. They must be assessed independently before any model is committed; the sequential illustration is not a legal rules engine. Connectivity is about an acceptable, supported management dependency, not just whether an internet connection exists.</p><p>Unlike a static flowchart, answering “Yes” to governance or operational work records an outstanding action; it does not mark the work complete. Choosing “No” is only the presenter's assertion that an approved baseline already exists. The planning branch requires an explicit demo acknowledgement to resume. No evidence is verified.</p><p>The added L1-L3 step is a demo extension based on the SLZ control reference, not a branch in the original executive diagram. SLZ Online/Corp recommends L1 + L2; Confidential Online/Corp adds L3. L1-only is a scoped discussion option, not a replacement for normal encryption/security. For private or national models these are requirements to translate, not an assertion that SLZ policy implementations are portable or available.</p></details>
-  <div class="source-links" aria-label="Microsoft Learn references">
-    <a href="https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/implement-controls-principles" target="_blank" rel="noopener noreferrer">SLZ L1 / L2 / L3 and management groups ↗</a>
-    <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/operational-standards?tabs=conceptualintegration" target="_blank" rel="noopener noreferrer">Operational standards and enterprise integration ↗</a>
-  </div>
-  <footer><p>DEMO ADAPTATION / Source: Microsoft Cloud Adoption Framework. No Microsoft affiliation implied. L1-L3 are SLZ control layers, not certification or implementation maturity tiers. No Azure access, backend, analytics, cookies or external dependencies.</p><a href="README.md">Presenter instructions</a></footer>
+  <section class="sources" id="sources" aria-labelledby="sources-title">
+    <div class="section-heading">
+      <div><div class="eyebrow">Read the guidance / challenge the assumptions</div><h2 id="sources-title">Grounded in the source.</h2></div>
+      <p>Original discussion prompts informed by Microsoft Learn. Reference pages reviewed 15 December 2026; no guidance is embedded as a compliance check.</p>
+    </div>
+    <div class="reference-grid">
+      <article class="reference-card"><span class="index">01 / PLAN</span><h3>Requirements before technology.</h3><p>Start with the driver, accountable owner and risk. Connect requirements to controls and the evidence you will need.</p><a href="https://learn.microsoft.com/en-gb/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree" target="_blank" rel="noopener noreferrer">Planning &amp; organizational readiness ↗</a></article>
+      <article class="reference-card"><span class="index">02 / DESIGN</span><h3>Make the controls explicit.</h3><p>Use the SLZ reference to discuss residency, protection at rest and in transit, and protection in use. Validate the actual implementation.</p><a href="https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/implement-controls-principles" target="_blank" rel="noopener noreferrer">SLZ controls &amp; principles ↗</a></article>
+      <article class="reference-card"><span class="index">03 / OPERATE</span><h3>Keep evidence alive.</h3><p>Plan for drift, access, evidence retention, operational data, recovery and workload onboarding. A deployment choice is only the beginning.</p><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/operational-standards?tabs=conceptualintegration" target="_blank" rel="noopener noreferrer">Operational standards ↗</a></article>
+    </div>
+    <details class="planning-notes">
+      <summary>Beyond the tree: eight planning conversations to take forward</summary>
+      <p>These are discussion prompts, not completed tasks or information collected by this demo. Read the <a href="https://learn.microsoft.com/en-gb/azure/cloud-adoption-framework/sovereignty/planning-readiness" target="_blank" rel="noopener noreferrer">full planning guidance ↗</a> with the accountable teams.</p>
+      <ol class="planning-grid">
+        <li><strong>Requirements</strong>Identify drivers and owners, group shared requirements, and inventory workload gaps.</li>
+        <li><strong>Controls</strong>Agree the baseline, enforcement approach and evidence for each requirement.</li>
+        <li><strong>Deployment model</strong>Evaluate the documented fit, service support and infrastructure dependencies.</li>
+        <li><strong>Operating model</strong>Decide who runs the platform and owns ongoing operational risk.</li>
+        <li><strong>Roles &amp; responsibilities</strong>Bring the sponsor, legal, risk, security and platform teams into the decision.</li>
+        <li><strong>Skilling</strong>Assign capable teams to identity, keys, monitoring, recovery and local operations.</li>
+        <li><strong>Cost &amp; FinOps</strong>Budget for lifecycle costs, staffing, support, capacity and procurement lead times.</li>
+        <li><strong>Workload prioritization</strong>Prioritize sovereignty gaps by risk, informed by business criticality.</li>
+      </ol>
+    </details>
+  </section>
+  <details id="about"><summary>About the decision logic &amp; adaptations</summary><p>An independent demo adaptation informed by the Microsoft Cloud Adoption Framework sovereignty guidance. References reviewed 15 December 2026. Not an official Microsoft application.</p><p>The current Learn guidance also describes standard Azure Public Cloud. This demo deliberately scopes the public branch to Sovereign Public Cloud and does not implement a separate standard-Azure route. It is not a verbatim or exhaustive implementation of the source tree. If public controls do not fit and neither local infrastructure nor national operation is required, the result stays unresolved instead of pretending that a model has been validated.</p><p>National-operator obligations can coexist with other requirements. They must be assessed independently before any model is committed; the sequential illustration is not a legal rules engine. Connectivity is about an acceptable, supported management dependency, not just whether an internet connection exists.</p><p>Unlike a static flowchart, answering “Yes” to governance or operational work records an outstanding action; it does not mark the work complete. Choosing “No” is only the presenter's assertion that an approved baseline already exists. The planning branch requires an explicit demo acknowledgement to resume. No evidence is verified.</p><p>The added L1-L3 step is a demo extension based on the SLZ control reference, not a branch in the original executive diagram. SLZ Online/Corp recommends L1 + L2; Confidential Online/Corp adds L3. L1-only is a scoped discussion option, not a replacement for normal encryption/security. For private or national models these are requirements to translate, not an assertion that SLZ policy implementations are portable or available.</p></details>
+  <footer><p>INDEPENDENT DEMO / Informed by Microsoft Cloud Adoption Framework. Not a Microsoft product. No compliance, eligibility or production-readiness approval. No Azure access, backend, analytics, cookies or runtime dependencies.</p><a href="https://github.com/nkalayci/sovereignty-decision-studio" target="_blank" rel="noopener noreferrer">Source code &amp; presenter guide ↗</a></footer>
 </main>
 <noscript><p style="padding:30px;background:#fff0d0">JavaScript is required for the interactive demo. Open the Microsoft Learn reference for the noninteractive decision tree.</p></noscript>
 <script>
 (() => {
   "use strict";
-  const SOURCE = "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree";
+  const SOURCE = "https://learn.microsoft.com/en-gb/azure/cloud-adoption-framework/sovereignty/planning-readiness?tabs=decisiontree";
   const SLZ_SOURCE = "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/implement-controls-principles";
   const OPS_SOURCE = "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/operational-standards";
   const profiles = {
@@ -502,6 +561,7 @@
   $("reset").addEventListener("click",()=>{answers=[];scenario=null;$("workload").value="";render(true);announce("New decision started. Previous answers and workload label cleared.");});
   let printDetails = [];
   window.addEventListener("beforeprint",()=>{
+    $("print-workload").textContent="Workload / scenario: "+($("workload").value.trim()||"Unnamed workload");
     printDetails=Array.from(document.querySelectorAll("#controls-panel details")).map(node=>({node,open:node.open}));
     printDetails.forEach(({node})=>{node.open=true;});
   });
